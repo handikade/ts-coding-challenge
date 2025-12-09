@@ -12,7 +12,15 @@
  * @returns The number of vowels in the string
  */
 export function countVowels(input: string): number {
-  return 0;
+  let count = 0;
+
+  for (const c of input.toLowerCase()) {
+    if (c === "a" || c === "e" || c === "i" || c === "o" || c === "u") {
+      count++;
+    }
+  }
+
+  return count;
 }
 
 /**
@@ -37,5 +45,19 @@ export function countVowels(input: string): number {
  */
 
 export function isAnagram(str1: string, str2: string): boolean {
-  return false;
+  if (typeof str1 !== "string" || !str1 || typeof str2 !== "string" || !str2) {
+    return false;
+  }
+
+  const set = new Set<string>();
+
+  for (const c of str1) {
+    set.add(c);
+  }
+
+  for (const c of str2) {
+    if (!set.has(c)) return false;
+  }
+
+  return true;
 }
