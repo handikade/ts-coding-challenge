@@ -59,17 +59,39 @@ export class LinkedList<T> {
    * @param value The value to add at the beginning of the list.
    */
   public prepend(value: T): void {
-    // COMPLETE THIS FUNCTION
-    return;
+    const node = new ListNode(value);
+    node.next = this.head;
+    this.head = node;
   }
 
   /**
    * Removes the node with the specified value from the list.
    * @param value The value of the node to remove.
    */
-  public remove(value: T): void {
-    // COMPLETE THIS FUNCTION
-    return;
+  public remove(value: T): ListNode<T> | null {
+    if (!this.head) return null;
+
+    let removedNode: ListNode<T> | null = null;
+
+    if (this.head.value === value) {
+      removedNode = this.head;
+      this.head = this.head.next;
+
+      return removedNode;
+    }
+
+    let curr: ListNode<T> | null = this.head;
+
+    while (curr?.next) {
+      if (curr.next.value === value) {
+        removedNode = curr.next;
+        curr.next = curr.next.next;
+      }
+
+      curr = curr.next;
+    }
+
+    return removedNode;
   }
 
   /**
@@ -78,7 +100,21 @@ export class LinkedList<T> {
    * @returns The node containing the value, or null if not found.
    */
   public find(value: T): ListNode<T> | null {
-    // COMPLETE THIS FUNCTION
-    return null;
+    if (!this.head) {
+      return null;
+    }
+
+    let current: ListNode<T> | null = this.head;
+    let found: ListNode<T> | null = null;
+
+    while (current) {
+      if (current.value === value) {
+        found = current;
+      }
+
+      current = current.next;
+    }
+
+    return found;
   }
 }
