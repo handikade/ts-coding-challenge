@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "jest --watch src/02-array/array.test.ts"
+    "test": "jest --watch src/01-string/string.test.ts"
   },
   "keywords": [],
   "author": "",
